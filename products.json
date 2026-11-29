@@ -1,0 +1,230 @@
+{
+  "heroImage": "photos/corporate.jpeg",
+  "products": [
+    {
+      "id": "p9",
+      "name": "AK# name keychain",
+      "category": "Keychains",
+      "orderType": "Corporate Keychains",
+      "description": "A white cut-out name keychain in a bubbly font, shaped around the letters with a personalized recognition note and envelope.",
+      "image": "photos/akash.jpg",
+      "price": 100
+    },
+    {
+      "id": "p5",
+      "name": "Proposal sculpture",
+      "category": "Gifts & games",
+      "orderType": "Gift for a couple",
+      "description": "A bronze-finish couple scene with their names painted on the base.",
+      "image": "photos/IMG_20261029_074644723~3.jpg",
+      "price": 300
+    },
+    {
+      "id": "p0",
+      "name": "Golden Ganesha",
+      "category": "Figures",
+      "orderType": "Miniatures or action figures",
+      "description": "A printed Ganesha, hand-painted in gold.",
+      "image": "photos/IMG_20261016_225243189.jpg",
+      "price": 100
+    },
+    {
+      "id": "p1",
+      "name": "Name keychain",
+      "category": "Keychains",
+      "orderType": "Corporate Keychains",
+      "description": "A custom name, printed and fitted with a ring.",
+      "image": "photos/IMG_20261019_233434133_HDR_PORTRAIT.jpg",
+      "price": 80
+    },
+    {
+      "id": "p3",
+      "name": "Articulated creature",
+      "category": "Articulated",
+      "orderType": "Painted or spray painted toys",
+      "description": "A jointed body that moves in your hand.",
+      "image": "photos/IMG_20261019_233510571_HDR_PORTRAIT.jpg",
+      "price": 100
+    },
+    {
+      "id": "p6",
+      "name": "Bronze articulated Sea Jellyfish keychain",
+      "category": "Articulated",
+      "orderType": "Painted or spray painted toys",
+      "description": "Bronze finish with jointed legs.",
+      "image": "photos/IMG_20261030_212340626.jpg",
+      "price": 110
+    },
+    {
+      "id": "p2",
+      "name": "Cat keychain",
+      "category": "Keychains",
+      "orderType": "Corporate Keychains",
+      "description": "A tiny printed cat that travels on your keys.",
+      "image": "photos/IMG_20261019_233500247_HDR_PORTRAIT.jpg",
+      "price": 100
+    },
+    {
+      "id": "p4",
+      "name": "Spiral hexagon keychain",
+      "category": "Keychains",
+      "orderType": "Corporate Keychains",
+      "description": "Layered hexagon with a keyring.",
+      "image": "photos/IMG_20261019_233518454_HDR_PORTRAIT.jpg",
+      "price": 100
+    },
+    {
+      "id": "p8",
+      "name": "Pocket tic-tac-toe",
+      "category": "Gifts & games",
+      "orderType": "Gift for a kid",
+      "description": "A printed board with X and O pieces.",
+      "image": "photos/Snapchat-271026760.jpg",
+      "price": 80
+    },
+    {
+      "id": "p7",
+      "name": "Our first Ganesha",
+      "category": "Figures",
+      "orderType": "Miniatures or action figures",
+      "description": "Where it started: our first 3D printed Ganesha.",
+      "image": "photos/ganesh.jpg",
+      "price": 70
+    },
+    {
+      "id": "p11",
+      "name": "Pink pocket tic-tac-toe",
+      "category": "Gifts & games",
+      "orderType": "Gift for a kid",
+      "description": "A printed board with X and O pieces, with X painted pink.",
+      "image": "photos/pink.jpg",
+      "price": 100
+    },
+    {
+      "id": "shark",
+      "name": "Articulated Shark Keychain",
+      "category": "Articulated",
+      "orderType": "Painted or spray painted toys",
+      "description": "A flexible 3D-printed shark keychain, shown in pink and white.",
+      "image": "photos/articulated shark.jpg",
+      "price": 50
+    },
+    {
+      "id": "naruto3",
+      "name": "Naruto-Inspired Figure Keychain",
+      "category": "Keychains",
+      "orderType": "Miniatures or action figures",
+      "description": "A small 3D-printed character keepsake with a key ring.",
+      "image": "photos/naruto3.jpg",
+      "price": 120
+    },
+    {
+      "id": "wand",
+      "name": "Magic Wand",
+      "category": "Gifts & games",
+      "orderType": "Gift for a kid",
+      "description": "A pair of 3D-printed star wands in pastel colors.",
+      "image": "photos/magic wand.jpg",
+      "price": 120
+    },
+    {
+      "id": "gengar-pokemon-wobbly-toy",
+      "name": "Gengar Wobbly Toy",
+      "category": "Figures",
+      "orderType": "Miniatures or action figures",
+      "description": "A low-poly spinner Gengar figure.",
+      "image": "photos/gengar pokemon low poly toy.jpg",
+      "price": 190
+    },
+    {
+      "id": "Roblox physics-toy",
+      "name": "Physics Toy",
+      "category": "Gifts & games",
+      "orderType": "Gift for a kid",
+      "description": "A hands-on toy for exploring simple physics.",
+      "image": "photos/physics toy.jpg",
+      "price": 115
+    },
+    {
+      "id": "shinchan-statue-of-liberty",
+      "name": "Shinchan Statue of Liberty",
+      "category": "Figures",
+      "orderType": "Miniatures or action figures",
+      "description": "A Shinchan figure styled as the Statue of Liberty.",
+      "image": "photos/shinchan-statue of liberty statue.jpg",
+      "price": 90
+    },
+    {
+      "id": "articulated-octopus-banana",
+      "name": "Articulated Octopus with Banana",
+      "category": "Articulated",
+      "orderType": "Painted or spray painted toys",
+      "description": "A movable articulated octopus with a twisty peel banana.",
+      "image": "photos/articulated octopus + banana.jpg",
+      "price": 200
+    },
+    {
+      "id": "fidget-spinner",
+      "name": "Fidget Spinner",
+      "category": "Gifts & games",
+      "orderType": "Gift for a kid",
+      "description": "A 3D-printed fidget spinner.",
+      "image": "photos/fidget spinner.jpg",
+      "price": 100
+    },
+    {
+      "id": "gyro-fidget",
+      "name": "Gyro Fidget",
+      "category": "Gifts & games",
+      "orderType": "Gift for a kid",
+      "description": "A handheld gyro-style fidget toy.",
+      "image": "photos/gyro fidget.jpg",
+      "price": 150
+    },
+    {
+      "id": "lord-hanuman",
+      "name": "Lord Hanuman Figure",
+      "category": "Figures",
+      "orderType": "Miniatures or action figures",
+      "description": "A 3D-printed Lord Hanuman figure.",
+      "image": "photos/lord hanuman.jpg",
+      "price": 120
+    },
+    {
+      "id": "pokemon-figure",
+      "name": "Pokemon Figure",
+      "category": "Figures",
+      "orderType": "Miniatures or action figures",
+      "description": "A 3D-printed Pokemon figure.",
+      "image": "photos/pokemon.jpg",
+      "price": 80
+    },
+    {
+      "id": "safari-animals-low-poly",
+      "name": "Safari Animals Low-Poly Toys",
+      "category": "Figures",
+      "orderType": "Miniatures or action figures",
+      "description": "A collection of low-poly safari animal figures.",
+      "image": "photos/safari animals low poly toys.jpg",
+      "price": 130
+    },
+    {
+      "id": "todo-list-8-rows",
+      "name": "8-Row To-Do List",
+      "category": "Gifts & games",
+      "orderType": "Gift for a kid",
+      "description": "A compact eight-row to-do list board.",
+      "image": "photos/todo list 8 rows.jpg",
+      "price": 150
+    },
+    {
+      "id": "tropical-buddy-bird",
+      "name": "Tropical Buddy Bird",
+      "category": "Figures",
+      "orderType": "Gift for a kid",
+      "description": "A colorful tropical bird figure.",
+      "image": "photos/tropical buddy bird.jpg",
+      "price": 170
+    }
+  ]
+}
