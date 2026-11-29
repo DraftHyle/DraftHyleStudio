@@ -535,19 +535,35 @@
         }
 
         .product-price {
-            display: block;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
             margin-top: 10px;
             color: #ff8bbd;
             font-size: 18px;
-            font-weight: 800
+            font-weight: 800;
+            white-space: nowrap
         }
 
         .product-price del,
         .lb-price del {
-            margin-right: 6px;
             color: var(--mut);
             font-size: .85em;
-            font-weight: 500
+            font-weight: 600;
+        }
+
+        .product-price strong,
+        .lb-price strong {
+            color: inherit;
+            font-weight: 900;
+            white-space: nowrap
+        }
+
+        .price-values {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 3px;
+            white-space: nowrap
         }
 
         .bill-preview {
@@ -1109,9 +1125,13 @@
         }
 
         .lbx .lb-price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
             color: #ff4f9a;
             font-size: 20px;
-            font-weight: 800
+            font-weight: 800;
+            white-space: nowrap
         }
 
         .lbx .lb-price:empty {
@@ -1130,6 +1150,12 @@
         @media(max-width:760px) {
             .lbx {
                 grid-template-columns: 1fr
+            }
+
+            .lbx .lb-price {
+                flex-direction: row;
+                gap: 4px;
+                font-size: clamp(12px, 3.5vw, 16px)
             }
         }
 
@@ -1428,7 +1454,23 @@
             }
 
             .pc .product-price {
-                margin-top: auto
+                flex-direction: row;
+                align-items: baseline;
+                gap: 3px;
+                width: 100%;
+                margin-top: auto;
+                font-size: clamp(9px, 3.2vw, 11px);
+                line-height: 1.2;
+                white-space: nowrap
+            }
+
+            .pc .product-price strong {
+                font-size: inherit
+            }
+
+            .lbx .lb-price {
+                gap: 6px;
+                font-size: clamp(14px, 4vw, 18px)
             }
 
             .pc .btn {
@@ -1927,7 +1969,7 @@
             document.querySelectorAll('.card').forEach((c, i) => { const m = new Image(); m.src = IMG[['p1', 'p0', 'p5'][i]]; m.alt = ''; m.className = 'cimg'; c.prepend(m) });
             const lb = document.getElementById('lb'); let li = 0, modalProductIndex = null;
             const lbPrice = document.getElementById('lb-price');
-            function showLB(t, productIndex = null) { modalProductIndex = productIndex; lbi.src = IMG[t[0]]; lbi.alt = t[1]; lbt.textContent = t[1]; lbc.textContent = t[2]; lbd.textContent = t[3]; lbPrice.innerHTML = Number.isFinite(t[4]) ? '<del>' + formatPrice(t[4] + 20) + '</del> Final price: ' + formatPrice(t[4]) + ' each' : ''; lb.classList.add('on'); lbq.focus() }
+            function showLB(t, productIndex = null) { modalProductIndex = productIndex; lbi.src = IMG[t[0]]; lbi.alt = t[1]; lbc.textContent = t[2]; lbd.textContent = t[3]; lbPrice.innerHTML = Number.isFinite(t[4]) ? '<strong>Est Price:</strong><span class="price-values"><del>' + formatPrice(t[4] + 20) + '</del><strong>' + formatPrice(t[4]) + '</strong></span>' : ''; lb.classList.add('on'); lbq.focus() }
             function openLB(i) { li = (i + IT.length) % IT.length; showLB(IT[li], li) }
             function closeLB() { lb.classList.remove('on') }
             lbq.onclick = closeLB; lbp.onclick = () => openLB(li - 1); lbn.onclick = () => openLB(li + 1); lb.onclick = e => { if (e.target === lb) closeLB() };
@@ -1935,7 +1977,7 @@
             const pgrid = document.getElementById('pgrid'), chips = document.getElementById('chips');
             const formatPrice = amount => '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             const itemPrice = product => product[4];
-            if (pgrid) IT.forEach((t, i) => { const d = document.createElement('div'); d.className = 'pc tilt'; d.dataset.c = t[2]; d.innerHTML = '<img alt="' + t[1] + '"><div><span class="tg">' + t[2] + '</span><b>' + t[1] + '</b><p>' + t[3] + '</p><span class="product-price"><del>' + formatPrice(itemPrice(t) + 20) + '</del> Est: ' + formatPrice(itemPrice(t)) + ' each</span><button class="btn">Look closer</button></div>'; d.querySelector('img').src = IMG[t[0]]; if (t[0] == 'p9') d.querySelector('img').style.objectFit = 'contain'; d.querySelector('button').onclick = () => openLB(i); pgrid.appendChild(d) });
+            if (pgrid) IT.forEach((t, i) => { const d = document.createElement('div'); d.className = 'pc tilt'; d.dataset.c = t[2]; d.innerHTML = '<img alt="' + t[1] + '"><div><span class="tg">' + t[2] + '</span><b>' + t[1] + '</b><p>' + t[3] + '</p><span class="product-price"><strong>Est Price:</strong><span class="price-values"><del>' + formatPrice(itemPrice(t) + 20) + '</del><strong>' + formatPrice(itemPrice(t)) + '</strong></span></span><button class="btn">Look closer</button></div>'; d.querySelector('img').src = IMG[t[0]]; if (t[0] == 'p9') d.querySelector('img').style.objectFit = 'contain'; d.querySelector('button').onclick = () => openLB(i); pgrid.appendChild(d) });
             const productSelect = document.getElementById('order-product');
             const orderTypeSelect = document.getElementById('ft');
             IT.forEach((product, index) => {
