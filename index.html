@@ -12,7 +12,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Custom 3D-Printed Keychains &amp; Gifts | Drafthyle</title>
-    <link rel="icon" type="image/png" href="photos/logo.png">
+    <link rel="icon" type="image/png" href="photos/drafthyle logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lilita+One&family=Pacifico&family=Caveat:wght@600;700&family=Outfit:wght@400;600;800&display=swap"
@@ -319,6 +319,7 @@
 
         #lab,
         #work,
+        #divine,
         #how-it-works,
         #faq,
         #order {
@@ -1005,6 +1006,87 @@
             perspective: 900px
         }
 
+        #divine {
+            isolation: isolate;
+            overflow: hidden;
+            border-top: 1px solid rgba(241, 199, 101, .42);
+            border-bottom: 1px solid rgba(241, 199, 101, .42);
+            background:
+                radial-gradient(ellipse at 50% 0, rgba(197, 145, 53, .24), transparent 48%),
+                radial-gradient(ellipse at 100% 100%, rgba(108, 61, 21, .3), transparent 45%),
+                linear-gradient(135deg, #180f0a, #2b1b10 54%, #160e0a);
+            color: #fff3d0
+        }
+
+        #divine::before {
+            position: absolute;
+            z-index: -1;
+            inset: 14px;
+            border: 1px solid rgba(241, 199, 101, .2);
+            border-radius: 24px;
+            content: "";
+            pointer-events: none
+        }
+
+        #divine .divine-kicker {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #f1c765;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .22em;
+            text-transform: uppercase
+        }
+
+        #divine h2 {
+            color: #ffe4a0;
+            text-shadow: 0 2px 0 #684318, 0 0 26px rgba(241, 199, 101, .32)
+        }
+
+        #divine .sub {
+            color: #e4d1ac
+        }
+
+        #divine .divine-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr))
+        }
+
+        #divine .divine-card {
+            border-color: #d3a94f;
+            background: linear-gradient(155deg, #392819, #21150f 72%);
+            box-shadow: 5px 5px 0 #8f6220, 0 0 24px rgba(211, 169, 79, .12)
+        }
+
+        #divine .divine-card img {
+            background: radial-gradient(circle, #705328, #21150f 72%)
+        }
+
+        #divine .divine-card .tg {
+            background: #f1c765;
+            color: #28190b
+        }
+
+        #divine .divine-card b {
+            color: #ffe4a0
+        }
+
+        #divine .divine-card p {
+            color: #dbc9a7
+        }
+
+        #divine .divine-card .product-price {
+            color: #ffd879
+        }
+
+        #divine .divine-card .product-price del {
+            color: #b7a785
+        }
+
+        #divine .divine-card .btn {
+            background: #f1c765;
+            box-shadow: 4px 4px 0 #8f6220
+        }
+
         .pc {
             display: flex;
             flex-direction: column;
@@ -1432,6 +1514,11 @@
                 gap: 14px
             }
 
+            #divine .divine-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px
+            }
+
             .pc {
                 box-shadow: 4px 4px 0 var(--cy);
                 border-radius: 16px
@@ -1644,8 +1731,8 @@
                 <path d="M4 6h16M4 12h16M4 18h16" />
             </svg></button>
         <div class="nav-links" id="nav-links"><a href="#make">What we make</a><a href="#lab">3D lab</a><a
-                href="#work">Work</a><a href="#faq">FAQ</a></div><a href="#order" class="btn"
-            style="padding:6px 14px;box-shadow:3px 3px 0 var(--pk)">Order</a>
+                href="#work">Work</a><a href="#divine">Divine Gallery</a><a href="#faq">FAQ</a></div><a href="#order"
+            class="btn" style="padding:6px 14px;box-shadow:3px 3px 0 var(--pk)">Order</a>
     </nav>
 
     <header class="hero">
@@ -1749,6 +1836,13 @@
         <div class="pgrid" id="pgrid"></div>
         <p class="bill-note">Prices in products.json are final per-item prices, including packing.</p>
     </section>
+    <section id="divine" class="divine-section">
+        <span class="divine-kicker">The sacred collection</span>
+        <h2>Divine Gallery</h2>
+        <p class="sub">A golden showcase of our handcrafted devotional figures. Explore each piece, see its estimate,
+            and order directly.</p>
+        <div class="pgrid divine-grid" id="divine-grid"></div>
+    </section>
     <div id="lb" role="dialog" aria-modal="true" aria-label="Piece details">
         <div class="lbx"><img id="lbi" alt="">
             <div><span class="tg" id="lbc"></span>
@@ -1814,6 +1908,7 @@
                 <option value="Corporate Keychains">Corporate Keychains</option>
                 <option value="Painted or spray painted toys">Painted or spray painted toys</option>
                 <option value="Miniatures or action figures">Miniatures or action figures</option>
+                <option value="Devotional gifts">Devotional gifts</option>
                 <option value="Gift for a kid">Gift for a kid</option>
                 <option value="Gift for a couple">Gift for a couple</option>
             </select>
@@ -1965,19 +2060,31 @@
             // gallery
             const IMG = Object.fromEntries(catalog.products.map(product => [product.id, product.image]));
             IMG.hero = catalog.heroImage;
-            const IT = catalog.products.map(product => [product.id, product.name, product.category, product.description, product.price, product.orderType]);
+            const IT = catalog.products.map(product => [product.id, product.name, product.category, product.description, product.price, product.orderType, product.collection]);
             document.querySelectorAll('.card').forEach((c, i) => { const m = new Image(); m.src = IMG[['p1', 'p0', 'p5'][i]]; m.alt = ''; m.className = 'cimg'; c.prepend(m) });
             const lb = document.getElementById('lb'); let li = 0, modalProductIndex = null;
             const lbPrice = document.getElementById('lb-price');
-            function showLB(t, productIndex = null) { modalProductIndex = productIndex; lbi.src = IMG[t[0]]; lbi.alt = t[1]; lbc.textContent = t[2]; lbd.textContent = t[3]; lbPrice.innerHTML = Number.isFinite(t[4]) ? '<strong>Est Price:</strong><span class="price-values"><del>' + formatPrice(t[4] + 20) + '</del><strong>' + formatPrice(t[4]) + '</strong></span>' : ''; lb.classList.add('on'); lbq.focus() }
+            function showLB(t, productIndex = null) { modalProductIndex = productIndex; lbi.src = IMG[t[0]]; lbi.alt = t[1]; lbt.textContent = t[1]; lbc.textContent = t[2]; lbd.textContent = t[3]; lbPrice.innerHTML = Number.isFinite(t[4]) ? '<strong>Est Price:</strong><span class="price-values"><del>' + formatPrice(t[4] + 20) + '</del><strong>' + formatPrice(t[4]) + '</strong></span>' : ''; lb.classList.add('on'); lbq.focus() }
             function openLB(i) { li = (i + IT.length) % IT.length; showLB(IT[li], li) }
             function closeLB() { lb.classList.remove('on') }
             lbq.onclick = closeLB; lbp.onclick = () => openLB(li - 1); lbn.onclick = () => openLB(li + 1); lb.onclick = e => { if (e.target === lb) closeLB() };
             addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key == 'Escape') closeLB(); if (e.key == 'ArrowLeft') openLB(li - 1); if (e.key == 'ArrowRight') openLB(li + 1) });
-            const pgrid = document.getElementById('pgrid'), chips = document.getElementById('chips');
+            const pgrid = document.getElementById('pgrid'), chips = document.getElementById('chips'), divineGrid = document.getElementById('divine-grid');
             const formatPrice = amount => '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             const itemPrice = product => product[4];
-            if (pgrid) IT.forEach((t, i) => { const d = document.createElement('div'); d.className = 'pc tilt'; d.dataset.c = t[2]; d.innerHTML = '<img alt="' + t[1] + '"><div><span class="tg">' + t[2] + '</span><b>' + t[1] + '</b><p>' + t[3] + '</p><span class="product-price"><strong>Est Price:</strong><span class="price-values"><del>' + formatPrice(itemPrice(t) + 20) + '</del><strong>' + formatPrice(itemPrice(t)) + '</strong></span></span><button class="btn">Look closer</button></div>'; d.querySelector('img').src = IMG[t[0]]; if (t[0] == 'p9') d.querySelector('img').style.objectFit = 'contain'; d.querySelector('button').onclick = () => openLB(i); pgrid.appendChild(d) });
+            const createProductCard = (product, index, divine = false) => {
+                const card = document.createElement('div');
+                card.className = 'pc tilt' + (divine ? ' divine-card' : '');
+                card.dataset.c = product[2];
+                card.innerHTML = '<img alt="' + product[1] + '"><div><span class="tg">' + (divine ? 'Divine collection' : product[2]) + '</span><b>' + product[1] + '</b><p>' + product[3] + '</p><span class="product-price"><strong>Est Price:</strong><span class="price-values"><del>' + formatPrice(itemPrice(product) + 20) + '</del><strong>' + formatPrice(itemPrice(product)) + '</strong></span></span><button class="btn">Look closer</button></div>';
+                card.querySelector('img').src = IMG[product[0]];
+                card.querySelector('button').onclick = () => openLB(index);
+                return card
+            };
+            IT.forEach((product, index) => {
+                if (pgrid) pgrid.appendChild(createProductCard(product, index));
+                if (divineGrid && product[6] === 'Divine') divineGrid.appendChild(createProductCard(product, index, true))
+            });
             const productSelect = document.getElementById('order-product');
             const orderTypeSelect = document.getElementById('ft');
             IT.forEach((product, index) => {
@@ -2024,7 +2131,7 @@
             };
             quantityInput.addEventListener('input', updateBill);
             updateProductSelection();
-            if (chips && pgrid) ['All', 'Keychains', 'Articulated', 'Figures', 'Gifts & games'].forEach((n, k) => { const b = document.createElement('button'); b.className = 's'; b.textContent = n; b.setAttribute('aria-pressed', k == 0); b.onclick = () => { chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', false)); b.setAttribute('aria-pressed', true); pgrid.querySelectorAll('.pc').forEach(c => c.style.display = (k == 0 || c.dataset.c == n) ? '' : 'none') }; chips.appendChild(b) });
+            if (chips && pgrid) ['All', 'Keychains', 'Articulated', 'Figures', 'Divine', 'Gifts & games'].forEach((n, k) => { const b = document.createElement('button'); b.className = 's'; b.textContent = n; b.setAttribute('aria-pressed', k == 0); b.onclick = () => { chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', false)); b.setAttribute('aria-pressed', true); pgrid.querySelectorAll('.pc').forEach(c => c.style.display = (k == 0 || c.dataset.c == n) ? '' : 'none') }; chips.appendChild(b) });
             const hi = document.getElementById('heroimg'); hi.src = IMG.hero; document.getElementById('shot').onclick = () => { li = 0; showLB(['hero', 'Corporate gift set', 'Corporate', 'A name keychain, a thank-you note and a Diwali card, packed in an envelope.']) };
             const GAP = 5.4, N = IT.length; let cur = 0, tgt = 0;
             const G3 = (() => {

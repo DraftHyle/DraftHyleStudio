@@ -23,9 +23,10 @@
       "id": "p0",
       "name": "Golden Ganesha",
       "category": "Figures",
-      "orderType": "Miniatures or action figures",
+      "orderType": "Devotional gifts",
       "description": "A printed Ganesha, hand-painted in gold.",
       "image": "photos/IMG_20261016_225243189.jpg",
+      "collection": "Divine",
       "price": 100
     },
     {
@@ -86,9 +87,10 @@
       "id": "p7",
       "name": "Our first Ganesha",
       "category": "Figures",
-      "orderType": "Miniatures or action figures",
+      "orderType": "Devotional gifts",
       "description": "Where it started: our first 3D printed Ganesha.",
       "image": "photos/ganesh.jpg",
+      "collection": "Divine",
       "price": 70
     },
     {
@@ -185,10 +187,61 @@
       "id": "lord-hanuman",
       "name": "Lord Hanuman Figure",
       "category": "Figures",
-      "orderType": "Miniatures or action figures",
+      "orderType": "Devotional gifts",
       "description": "A 3D-printed Lord Hanuman figure.",
       "image": "photos/lord hanuman.jpg",
+      "collection": "Divine",
       "price": 120
+    },
+    {
+      "id": "divine-ganesha-diya-holder",
+      "name": "Ganesha Diya Holder",
+      "category": "Divine",
+      "orderType": "Devotional gifts",
+      "description": "A gold-finish Ganesha centerpiece with two diya holders.",
+      "image": "photos/ganesha.png",
+      "collection": "Divine",
+      "price": 350
+    },
+    {
+      "id": "divine-incense-holder",
+      "name": "Incense Holder",
+      "category": "Divine",
+      "orderType": "Devotional gifts",
+      "description": "A decorative gold-finish incense holder.",
+      "image": "photos/inscenece holder.png",
+      "collection": "Divine",
+      "price": 380
+    },
+    {
+      "id": "divine-murugan",
+      "name": "Murugan Statue",
+      "category": "Divine",
+      "orderType": "Devotional gifts",
+      "description": "A detailed gold-finish statue of Lord Murugan.",
+      "image": "photos/murugan.png",
+      "collection": "Divine",
+      "price": 340
+    },
+    {
+      "id": "divine-ram-darbar",
+      "name": "Ram Darbar",
+      "category": "Divine",
+      "orderType": "Devotional gifts",
+      "description": "A gold-finish Ram Darbar devotional statue.",
+      "image": "photos/ram darbar.png",
+      "collection": "Divine",
+      "price": 460
+    },
+    {
+      "id": "divine-venkatachalapathy",
+      "name": "Venkatachalapathy Statue",
+      "category": "Divine",
+      "orderType": "Devotional gifts",
+      "description": "A detailed gold-finish Venkatachalapathy statue.",
+      "image": "photos/venkatachalapathy.png",
+      "collection": "Divine",
+      "price": 400
     },
     {
       "id": "pokemon-figure",
