@@ -296,6 +296,15 @@
       "description": "A majestic 3D-printed dragon with beautifully detailed wings and scales. 🐉",
       "image": "photos/mobile-my2wbpuk-npy0lk2b.jpg",
       "price": 170
+    },
+    {
+      "id": "mobile-my2yirxx-gpn4zfyc",
+      "name": "Kong Desk Buddy",
+      "category": "Figures",
+      "orderType": "Miniatures or action figures",
+      "description": "Add a 3D-printed King Kong buddy to climb your monitor and create little drama",
+      "image": "photos/mobile-my2yirxx-gpn4zfyc.jpg",
+      "price": 140
     }
   ]
 }
